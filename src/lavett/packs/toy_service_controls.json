@@ -1,0 +1,93 @@
+{
+  "format": "LAVETT-OBLIGATION-1",
+  "spec_version": "1.0",
+  "id": "org.lavett.example.service_controls",
+  "name": "toy_service_controls",
+  "title": "Synthetic service evidence controls (non-legal example)",
+  "version_in_force": "2026-09-27",
+  "language": "en-GB",
+  "jurisdiction": "Synthetic example; no jurisdiction",
+  "domain": {"framework": "Lavett synthetic", "component": "service evidence"},
+  "authority": {
+    "citation": "Lavett synthetic service-control example, revision 2026-09-27",
+    "instrument": null,
+    "url": "urn:lavett:synthetic:toy-service-controls:2026-09-27",
+    "licence": "CC0-1.0",
+    "text_mode": "verbatim",
+    "snapshot": null,
+    "retrieved": "2026-09-27"
+  },
+  "source_roles": {
+    "claimant_side": ["claimant", "supporting"],
+    "decision": ["decision"]
+  },
+  "vocabularies": {
+    "language": "en-GB",
+    "severity_order": ["not_evidenced", "single_event", "period_evidence"],
+    "severity_markers": {
+      "single_event": ["dated", "event", "log", "record"],
+      "period_evidence": ["daily", "monthly", "period", "repeated"]
+    },
+    "limitation_markers": {
+      "include_severity": [],
+      "extra": ["failed", "failure", "missing", "need", "unable"]
+    },
+    "capability_markers": ["complete", "completed", "present", "successful"]
+  },
+  "groups": [
+    {"id": "backup", "number": 1, "name": "Backup evidence", "cues": ["backup", "backups", "snapshot", "snapshots"]},
+    {"id": "restore", "number": 2, "name": "Restore evidence", "cues": ["recovery", "restore", "restored", "restores"]}
+  ],
+  "obligations": [
+    {
+      "id": "TOY.BACKUP.0", "group": "backup", "label": "0",
+      "text": "No dated backup evidence is supplied.", "locator": {"ref": "synthetic rule B0"},
+      "severity": "not_evidenced", "baseline": true, "payload": {"level": "not_evidenced"}
+    },
+    {
+      "id": "TOY.BACKUP.1", "group": "backup", "label": "1",
+      "text": "A dated backup event is supplied.", "locator": {"ref": "synthetic rule B1"},
+      "severity": "single_event", "payload": {"level": "single_event"}
+    },
+    {
+      "id": "TOY.BACKUP.2", "group": "backup", "label": "2",
+      "text": "Dated backup events are supplied across the declared period.", "locator": {"ref": "synthetic rule B2"},
+      "severity": "period_evidence", "payload": {"level": "period_evidence"}
+    },
+    {
+      "id": "TOY.RESTORE.0", "group": "restore", "label": "0",
+      "text": "No dated restore evidence is supplied.", "locator": {"ref": "synthetic rule R0"},
+      "severity": "not_evidenced", "baseline": true, "payload": {"level": "not_evidenced"}
+    },
+    {
+      "id": "TOY.RESTORE.1", "group": "restore", "label": "1",
+      "text": "A dated restore event is supplied.", "locator": {"ref": "synthetic rule R1"},
+      "severity": "single_event", "payload": {"level": "single_event"}
+    },
+    {
+      "id": "TOY.RESTORE.2", "group": "restore", "label": "2",
+      "text": "Dated restore events are supplied across the declared period.", "locator": {"ref": "synthetic rule R2"},
+      "severity": "period_evidence", "payload": {"level": "period_evidence"}
+    }
+  ],
+  "aggregation": {
+    "kind": "ordinal_combination",
+    "scope": "research_only",
+    "value_field": "level",
+    "levels": ["not_evidenced", "single_event", "period_evidence"],
+    "rules": [
+      {"label": "both_groups_have_period_evidence", "all": [{"at_or_above": "period_evidence", "min_count": 2}]}
+    ],
+    "decision": "refuse"
+  },
+  "prompt": {"subject": "synthetic service evidence"},
+  "x-review": {"status": "approved", "scope": "synthetic non-legal example only"},
+  "x-maintainer": {"name": "Lavett maintainers", "contact": "repository CODEOWNERS"},
+  "x-zero-kernel-diff": "No file below src/lavett/core/ is required for this pack.",
+  "x-conformance": {"benchmarks": ["benchmarks/appeals/toy_service_controls.jsonl"]},
+  "fixtures": {
+    "golden": ["demos/obligations/toy_service_controls_001"],
+    "adversarial": ["demos/obligations/toy_service_controls_002"],
+    "gaps": ["demos/obligations/toy_service_controls_002"]
+  }
+}

@@ -1,0 +1,992 @@
+{
+  "format": "LAVETT-OBLIGATION-1",
+  "spec_version": "1.0",
+  "id": "uk.gov.pip.daily_living",
+  "name": "pip_daily_living",
+  "title": "UK Personal Independence Payment: daily living component",
+  "version_in_force": "2013-04-08",
+  "effective_to": null,
+  "language": "en-GB",
+  "jurisdiction": "UK",
+  "domain": {
+    "benefit": "PIP",
+    "component": "daily_living"
+  },
+  "authority": {
+    "citation": "Social Security (Personal Independence Payment) Regulations 2013, Schedule 1, Part 2",
+    "instrument": "SI 2013/377",
+    "url": "https://www.legislation.gov.uk/uksi/2013/377/schedule/1",
+    "licence": "OGL-UK-3.0",
+    "text_mode": "adapted",
+    "snapshot": null
+  },
+  "supersedes": null,
+  "superseded_by": null,
+  "source_roles": {
+    "claimant_side": ["claimant", "supporting"],
+    "decision": ["decision"]
+  },
+  "vocabularies": {
+    "language": "en-GB",
+    "severity_order": ["baseline", "aid", "prompting", "supervision", "assistance", "cannot"],
+    "severity_markers": {
+      "aid": [
+        "adaptation", "adapted", "aid", "aids", "appliance", "appliances", "device", "devices", "equipment",
+        "perching", "rail", "rails", "stool"
+      ],
+      "prompting": [
+        "encourage", "encouragement", "motivate", "motivation", "prompt", "prompted", "prompting", "prompts",
+        "remind", "reminded", "reminder", "reminders", "reminding", "reminds"
+      ],
+      "supervision": [
+        "burn", "burns", "danger", "dangerous", "fall", "falling", "falls", "hazard", "monitored", "risk",
+        "risks", "supervise", "supervised", "supervising", "supervision", "unsafe", "watched", "watching"
+      ],
+      "assistance": [
+        "assist", "assistance", "assisted", "assisting", "carer", "carers", "help", "helped", "helping",
+        "helps", "physical", "someone", "support", "supported"
+      ],
+      "cannot": ["cannot", "cant", "completely", "entirely", "impossible", "never", "not", "unable"]
+    },
+    "limitation_markers": {
+      "include_severity": ["prompting", "supervision", "assistance", "cannot", "aid"],
+      "extra": [
+        "cope", "depend", "depends", "difficult", "difficulties", "difficulty", "exhausted", "exhaustion",
+        "fatigue", "fatigued", "hard", "manage", "need", "needed", "needs", "pain", "painful", "relied",
+        "relies", "rely", "struggle", "struggled", "struggles", "struggling", "tired"
+      ]
+    },
+    "capability_markers": [
+      "0", "able", "ably", "can", "independent", "independently", "manage", "manages", "no", "not",
+      "unaided", "without", "zero"
+    ]
+  },
+  "groups": [
+    {
+      "id": "1",
+      "number": 1,
+      "name": "Preparing food",
+      "cues": [
+        "chop", "chopping", "cook", "cooked", "cooker", "cooking", "food", "hob", "kitchen", "knife", "meal",
+        "meals", "microwave", "prepare", "prepared", "preparing", "saucepan", "stove"
+      ]
+    },
+    {
+      "id": "2",
+      "number": 2,
+      "name": "Taking nutrition",
+      "cues": [
+        "ate", "chew", "chewing", "cutlery", "drink", "drinking", "eat", "eating", "feed", "feeding", "fork",
+        "nutrition", "spoon", "swallow", "swallowing"
+      ]
+    },
+    {
+      "id": "3",
+      "number": 3,
+      "name": "Managing therapy or monitoring a health condition",
+      "cues": [
+        "blood", "dosage", "dose", "doses", "inhaler", "injection", "insulin", "medication", "medicine",
+        "medicines", "monitor", "monitoring", "pill", "pills", "tablet", "tablets", "therapy", "treatment"
+      ]
+    },
+    {
+      "id": "4",
+      "number": 4,
+      "name": "Washing and bathing",
+      "cues": [
+        "bath", "bathe", "bathing", "groom", "grooming", "hair", "hygiene", "shower", "showered",
+        "showering", "wash", "washed", "washing"
+      ]
+    },
+    {
+      "id": "5",
+      "number": 5,
+      "name": "Managing toilet needs or incontinence",
+      "cues": [
+        "accidents", "bladder", "bowel", "bowels", "catheter", "commode", "continence", "incontinence",
+        "incontinent", "toilet"
+      ]
+    },
+    {
+      "id": "6",
+      "number": 6,
+      "name": "Dressing and undressing",
+      "cues": [
+        "button", "buttons", "clothes", "clothing", "dress", "dressed", "dressing", "laces", "shoes",
+        "socks", "undress", "undressing", "zips"
+      ]
+    },
+    {
+      "id": "7",
+      "number": 7,
+      "name": "Communicating verbally",
+      "cues": [
+        "communicate", "communication", "hear", "hearing", "speak", "speaking", "speech", "spoke", "talk",
+        "talking", "verbal", "voice"
+      ]
+    },
+    {
+      "id": "8",
+      "number": 8,
+      "name": "Reading and understanding signs, symbols and words",
+      "cues": [
+        "comprehend", "comprehension", "letters", "read", "reading", "signs", "symbols", "text", "words",
+        "written"
+      ]
+    },
+    {
+      "id": "9",
+      "number": 9,
+      "name": "Engaging with other people face to face",
+      "cues": [
+        "anxiety", "anxious", "crowd", "crowds", "distress", "engage", "engaged", "engaging", "interact",
+        "interaction", "isolated", "people", "social", "socially", "withdrawn"
+      ]
+    },
+    {
+      "id": "10",
+      "number": 10,
+      "name": "Making budgeting decisions",
+      "cues": [
+        "afford", "bill", "bills", "budget", "budgeting", "calculate", "cash", "decision", "decisions",
+        "finance", "finances", "financial", "money", "spending"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "id": "PIP.DL.1.a",
+      "group": "1",
+      "label": "a",
+      "text": "Can prepare and cook a simple meal unaided.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 1, descriptor a"
+      },
+      "severity": "baseline",
+      "baseline": true,
+      "payload": {
+        "points": 0
+      }
+    },
+    {
+      "id": "PIP.DL.1.b",
+      "group": "1",
+      "label": "b",
+      "text": "Needs to use an aid or appliance to be able to either prepare or cook a simple meal.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 1, descriptor b"
+      },
+      "severity": "aid",
+      "payload": {
+        "points": 2
+      }
+    },
+    {
+      "id": "PIP.DL.1.c",
+      "group": "1",
+      "label": "c",
+      "text": "Cannot cook a simple meal using a conventional cooker but is able to do so using a microwave.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 1, descriptor c"
+      },
+      "severity": "aid",
+      "payload": {
+        "points": 2
+      }
+    },
+    {
+      "id": "PIP.DL.1.d",
+      "group": "1",
+      "label": "d",
+      "text": "Needs prompting to be able to either prepare or cook a simple meal.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 1, descriptor d"
+      },
+      "severity": "prompting",
+      "payload": {
+        "points": 2
+      }
+    },
+    {
+      "id": "PIP.DL.1.e",
+      "group": "1",
+      "label": "e",
+      "text": "Needs supervision or assistance to either prepare or cook a simple meal.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 1, descriptor e"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 4
+      }
+    },
+    {
+      "id": "PIP.DL.1.f",
+      "group": "1",
+      "label": "f",
+      "text": "Cannot prepare and cook food.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 1, descriptor f"
+      },
+      "severity": "cannot",
+      "payload": {
+        "points": 8
+      }
+    },
+    {
+      "id": "PIP.DL.2.a",
+      "group": "2",
+      "label": "a",
+      "text": "Can take nutrition unaided.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 2, descriptor a"
+      },
+      "severity": "baseline",
+      "baseline": true,
+      "payload": {
+        "points": 0
+      }
+    },
+    {
+      "id": "PIP.DL.2.b",
+      "group": "2",
+      "label": "b",
+      "text": "Needs an aid or appliance, supervision, or assistance to cut up food to be able to take nutrition.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 2, descriptor b"
+      },
+      "severity": "aid",
+      "payload": {
+        "points": 2
+      }
+    },
+    {
+      "id": "PIP.DL.2.c",
+      "group": "2",
+      "label": "c",
+      "text": "Needs a therapeutic source to be able to take nutrition.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 2, descriptor c"
+      },
+      "severity": "aid",
+      "payload": {
+        "points": 2
+      }
+    },
+    {
+      "id": "PIP.DL.2.d",
+      "group": "2",
+      "label": "d",
+      "text": "Needs prompting to be able to take nutrition.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 2, descriptor d"
+      },
+      "severity": "prompting",
+      "payload": {
+        "points": 4
+      }
+    },
+    {
+      "id": "PIP.DL.2.e",
+      "group": "2",
+      "label": "e",
+      "text": "Needs assistance to be able to manage a therapeutic source to take nutrition.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 2, descriptor e"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 6
+      }
+    },
+    {
+      "id": "PIP.DL.2.f",
+      "group": "2",
+      "label": "f",
+      "text": "Cannot convey food and drink to their mouth and needs another person to do so.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 2, descriptor f"
+      },
+      "severity": "cannot",
+      "payload": {
+        "points": 10
+      }
+    },
+    {
+      "id": "PIP.DL.3.a",
+      "group": "3",
+      "label": "a",
+      "text": "Can manage medication or therapy or monitor a health condition unaided (or does not need to).",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 3, descriptor a"
+      },
+      "severity": "baseline",
+      "baseline": true,
+      "payload": {
+        "points": 0
+      }
+    },
+    {
+      "id": "PIP.DL.3.b",
+      "group": "3",
+      "label": "b",
+      "text": "Needs an aid/appliance, or supervision, prompting or assistance to manage medication or monitor a health condition.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 3, descriptor b"
+      },
+      "severity": "aid",
+      "payload": {
+        "points": 1
+      }
+    },
+    {
+      "id": "PIP.DL.3.c",
+      "group": "3",
+      "label": "c",
+      "text": "Needs supervision, prompting or assistance to manage therapy taking no more than 3.5 hours a week.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 3, descriptor c"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 2
+      }
+    },
+    {
+      "id": "PIP.DL.3.d",
+      "group": "3",
+      "label": "d",
+      "text": "Needs supervision, prompting or assistance to manage therapy taking more than 3.5 but no more than 7 hours a week.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 3, descriptor d"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 4
+      }
+    },
+    {
+      "id": "PIP.DL.3.e",
+      "group": "3",
+      "label": "e",
+      "text": "Needs supervision, prompting or assistance to manage therapy taking more than 7 but no more than 14 hours a week.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 3, descriptor e"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 6
+      }
+    },
+    {
+      "id": "PIP.DL.3.f",
+      "group": "3",
+      "label": "f",
+      "text": "Needs supervision, prompting or assistance to manage therapy taking more than 14 hours a week.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 3, descriptor f"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 8
+      }
+    },
+    {
+      "id": "PIP.DL.4.a",
+      "group": "4",
+      "label": "a",
+      "text": "Can wash and bathe unaided.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 4, descriptor a"
+      },
+      "severity": "baseline",
+      "baseline": true,
+      "payload": {
+        "points": 0
+      }
+    },
+    {
+      "id": "PIP.DL.4.b",
+      "group": "4",
+      "label": "b",
+      "text": "Needs to use an aid or appliance to be able to wash or bathe.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 4, descriptor b"
+      },
+      "severity": "aid",
+      "payload": {
+        "points": 2
+      }
+    },
+    {
+      "id": "PIP.DL.4.c",
+      "group": "4",
+      "label": "c",
+      "text": "Needs supervision or prompting to be able to wash or bathe.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 4, descriptor c"
+      },
+      "severity": "prompting",
+      "payload": {
+        "points": 2
+      }
+    },
+    {
+      "id": "PIP.DL.4.d",
+      "group": "4",
+      "label": "d",
+      "text": "Needs assistance to be able to wash either their hair or body below the waist.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 4, descriptor d"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 2
+      }
+    },
+    {
+      "id": "PIP.DL.4.e",
+      "group": "4",
+      "label": "e",
+      "text": "Needs assistance to be able to get in or out of a bath or shower.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 4, descriptor e"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 3
+      }
+    },
+    {
+      "id": "PIP.DL.4.f",
+      "group": "4",
+      "label": "f",
+      "text": "Needs assistance to be able to wash their body between the shoulders and waist.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 4, descriptor f"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 4
+      }
+    },
+    {
+      "id": "PIP.DL.4.g",
+      "group": "4",
+      "label": "g",
+      "text": "Cannot wash and bathe at all and needs another person to wash their entire body.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 4, descriptor g"
+      },
+      "severity": "cannot",
+      "payload": {
+        "points": 8
+      }
+    },
+    {
+      "id": "PIP.DL.5.a",
+      "group": "5",
+      "label": "a",
+      "text": "Can manage toilet needs or incontinence unaided.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 5, descriptor a"
+      },
+      "severity": "baseline",
+      "baseline": true,
+      "payload": {
+        "points": 0
+      }
+    },
+    {
+      "id": "PIP.DL.5.b",
+      "group": "5",
+      "label": "b",
+      "text": "Needs to use an aid or appliance to be able to manage toilet needs or incontinence.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 5, descriptor b"
+      },
+      "severity": "aid",
+      "payload": {
+        "points": 2
+      }
+    },
+    {
+      "id": "PIP.DL.5.c",
+      "group": "5",
+      "label": "c",
+      "text": "Needs supervision or prompting to be able to manage toilet needs.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 5, descriptor c"
+      },
+      "severity": "prompting",
+      "payload": {
+        "points": 2
+      }
+    },
+    {
+      "id": "PIP.DL.5.d",
+      "group": "5",
+      "label": "d",
+      "text": "Needs assistance to be able to manage toilet needs.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 5, descriptor d"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 4
+      }
+    },
+    {
+      "id": "PIP.DL.5.e",
+      "group": "5",
+      "label": "e",
+      "text": "Needs assistance to be able to manage incontinence of either bladder or bowel.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 5, descriptor e"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 6
+      }
+    },
+    {
+      "id": "PIP.DL.5.f",
+      "group": "5",
+      "label": "f",
+      "text": "Needs assistance to be able to manage incontinence of both bladder and bowel.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 5, descriptor f"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 8
+      }
+    },
+    {
+      "id": "PIP.DL.6.a",
+      "group": "6",
+      "label": "a",
+      "text": "Can dress and undress unaided.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 6, descriptor a"
+      },
+      "severity": "baseline",
+      "baseline": true,
+      "payload": {
+        "points": 0
+      }
+    },
+    {
+      "id": "PIP.DL.6.b",
+      "group": "6",
+      "label": "b",
+      "text": "Needs to use an aid or appliance to be able to dress or undress.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 6, descriptor b"
+      },
+      "severity": "aid",
+      "payload": {
+        "points": 2
+      }
+    },
+    {
+      "id": "PIP.DL.6.c",
+      "group": "6",
+      "label": "c",
+      "text": "Needs prompting or assistance to be able to select appropriate clothing or to dress/undress.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 6, descriptor c"
+      },
+      "severity": "prompting",
+      "payload": {
+        "points": 2
+      }
+    },
+    {
+      "id": "PIP.DL.6.d",
+      "group": "6",
+      "label": "d",
+      "text": "Needs assistance to be able to dress or undress their lower body.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 6, descriptor d"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 2
+      }
+    },
+    {
+      "id": "PIP.DL.6.e",
+      "group": "6",
+      "label": "e",
+      "text": "Needs assistance to be able to dress or undress their upper body.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 6, descriptor e"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 4
+      }
+    },
+    {
+      "id": "PIP.DL.6.f",
+      "group": "6",
+      "label": "f",
+      "text": "Cannot dress or undress at all.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 6, descriptor f"
+      },
+      "severity": "cannot",
+      "payload": {
+        "points": 8
+      }
+    },
+    {
+      "id": "PIP.DL.7.a",
+      "group": "7",
+      "label": "a",
+      "text": "Can express and understand verbal information unaided.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 7, descriptor a"
+      },
+      "severity": "baseline",
+      "baseline": true,
+      "payload": {
+        "points": 0
+      }
+    },
+    {
+      "id": "PIP.DL.7.b",
+      "group": "7",
+      "label": "b",
+      "text": "Needs to use an aid or appliance to be able to speak or hear.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 7, descriptor b"
+      },
+      "severity": "aid",
+      "payload": {
+        "points": 2
+      }
+    },
+    {
+      "id": "PIP.DL.7.c",
+      "group": "7",
+      "label": "c",
+      "text": "Needs communication support to be able to express or understand complex verbal information.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 7, descriptor c"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 4
+      }
+    },
+    {
+      "id": "PIP.DL.7.d",
+      "group": "7",
+      "label": "d",
+      "text": "Needs communication support to be able to express or understand basic verbal information.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 7, descriptor d"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 8
+      }
+    },
+    {
+      "id": "PIP.DL.7.e",
+      "group": "7",
+      "label": "e",
+      "text": "Cannot express or understand verbal information at all even with communication support.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 7, descriptor e"
+      },
+      "severity": "cannot",
+      "payload": {
+        "points": 12
+      }
+    },
+    {
+      "id": "PIP.DL.8.a",
+      "group": "8",
+      "label": "a",
+      "text": "Can read and understand basic and complex written information (with spectacles if needed).",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 8, descriptor a"
+      },
+      "severity": "baseline",
+      "baseline": true,
+      "payload": {
+        "points": 0
+      }
+    },
+    {
+      "id": "PIP.DL.8.b",
+      "group": "8",
+      "label": "b",
+      "text": "Needs an aid or appliance (other than spectacles) to be able to read or understand written information.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 8, descriptor b"
+      },
+      "severity": "aid",
+      "payload": {
+        "points": 2
+      }
+    },
+    {
+      "id": "PIP.DL.8.c",
+      "group": "8",
+      "label": "c",
+      "text": "Needs prompting to be able to read or understand complex written information.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 8, descriptor c"
+      },
+      "severity": "prompting",
+      "payload": {
+        "points": 2
+      }
+    },
+    {
+      "id": "PIP.DL.8.d",
+      "group": "8",
+      "label": "d",
+      "text": "Needs prompting to be able to read or understand basic written information.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 8, descriptor d"
+      },
+      "severity": "prompting",
+      "payload": {
+        "points": 4
+      }
+    },
+    {
+      "id": "PIP.DL.8.e",
+      "group": "8",
+      "label": "e",
+      "text": "Cannot read or understand signs, symbols or words at all.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 8, descriptor e"
+      },
+      "severity": "cannot",
+      "payload": {
+        "points": 8
+      }
+    },
+    {
+      "id": "PIP.DL.9.a",
+      "group": "9",
+      "label": "a",
+      "text": "Can engage with other people unaided.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 9, descriptor a"
+      },
+      "severity": "baseline",
+      "baseline": true,
+      "payload": {
+        "points": 0
+      }
+    },
+    {
+      "id": "PIP.DL.9.b",
+      "group": "9",
+      "label": "b",
+      "text": "Needs prompting to be able to engage with other people.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 9, descriptor b"
+      },
+      "severity": "prompting",
+      "payload": {
+        "points": 2
+      }
+    },
+    {
+      "id": "PIP.DL.9.c",
+      "group": "9",
+      "label": "c",
+      "text": "Needs social support to be able to engage with other people.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 9, descriptor c"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 4
+      }
+    },
+    {
+      "id": "PIP.DL.9.d",
+      "group": "9",
+      "label": "d",
+      "text": "Cannot engage with other people due to overwhelming psychological distress or risk of harm.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 9, descriptor d"
+      },
+      "severity": "cannot",
+      "payload": {
+        "points": 8
+      }
+    },
+    {
+      "id": "PIP.DL.10.a",
+      "group": "10",
+      "label": "a",
+      "text": "Can manage complex budgeting decisions unaided.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 10, descriptor a"
+      },
+      "severity": "baseline",
+      "baseline": true,
+      "payload": {
+        "points": 0
+      }
+    },
+    {
+      "id": "PIP.DL.10.b",
+      "group": "10",
+      "label": "b",
+      "text": "Needs prompting or assistance to be able to make complex budgeting decisions.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 10, descriptor b"
+      },
+      "severity": "prompting",
+      "payload": {
+        "points": 2
+      }
+    },
+    {
+      "id": "PIP.DL.10.c",
+      "group": "10",
+      "label": "c",
+      "text": "Needs prompting or assistance to be able to make simple budgeting decisions.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 10, descriptor c"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 4
+      }
+    },
+    {
+      "id": "PIP.DL.10.d",
+      "group": "10",
+      "label": "d",
+      "text": "Cannot make any budgeting decisions at all.",
+      "locator": {
+        "ref": "Schedule 1, Part 2, activity 10, descriptor d"
+      },
+      "severity": "cannot",
+      "payload": {
+        "points": 6
+      }
+    }
+  ],
+  "modifiers": [
+    {
+      "id": "safely",
+      "kind": "reliability",
+      "citation": "Social Security (Personal Independence Payment) Regulations 2013, reg. 4(2A)(a) and reg. 4(4)",
+      "text": "safely",
+      "review_label": "safety",
+      "detection": {
+        "kind": "regex_any",
+        "flags": ["ignorecase"],
+        "patterns": [
+          "\\bnot safe\\b", "\\bsafely\\b", "\\bunsafe\\b", "\\brisk of (?:harm|injury)\\b",
+          "\\bat risk of (?:harm|injury)\\b"
+        ]
+      }
+    },
+    {
+      "id": "acceptable_standard",
+      "kind": "reliability",
+      "citation": "Social Security (Personal Independence Payment) Regulations 2013, reg. 4(2A)(b)",
+      "text": "to an acceptable standard",
+      "review_label": "acceptable standard",
+      "detection": {
+        "kind": "regex_any",
+        "flags": ["ignorecase"],
+        "patterns": [
+          "\\b(?:to an |an )?acceptable standard\\b", "\\b(?:an )?(?:unacceptable|inadequate) standard\\b",
+          "\\bnot good enough\\b"
+        ]
+      }
+    },
+    {
+      "id": "repeatedly",
+      "kind": "reliability",
+      "citation": "Social Security (Personal Independence Payment) Regulations 2013, reg. 4(2A)(c) and reg. 4(4)",
+      "text": "repeatedly",
+      "review_label": "repeatability",
+      "detection": {
+        "kind": "regex_any",
+        "flags": ["ignorecase"],
+        "patterns": [
+          "\\brepeatedly\\b", "\\bas often as (?:needed|required)\\b", "\\bcan(?:not|'t| not) repeat\\b",
+          "\\bunable to repeat\\b"
+        ]
+      }
+    },
+    {
+      "id": "reasonable_time",
+      "kind": "reliability",
+      "citation": "Social Security (Personal Independence Payment) Regulations 2013, reg. 4(2A)(d) and reg. 4(4)",
+      "text": "within a reasonable time period",
+      "review_label": "reasonable time",
+      "detection": {
+        "kind": "regex_any",
+        "flags": ["ignorecase"],
+        "patterns": [
+          "\\b(?:within|in) a reasonable time(?: period)?\\b", "\\bmore than twice as long\\b",
+          "\\bover twice as long\\b", "\\btwice as long\\b"
+        ]
+      }
+    },
+    {
+      "id": "majority_days",
+      "kind": "frequency",
+      "citation": "Social Security (Personal Independence Payment) Regulations 2013, reg. 7(1)",
+      "text": "on over 50% of the days of the required period",
+      "review_label": "frequency",
+      "detection": {
+        "kind": "regex_any",
+        "flags": ["ignorecase"],
+        "patterns": [
+          "\\b(?:on )?the majority of days\\b", "\\b(?:on )?most days\\b",
+          "\\bmore than half (?:of )?(?:the )?days\\b", "\\bevery day\\b", "\\bdaily\\b",
+          "\\b[4-7]\\s+days (?:a|per) week\\b", "\\b[4-7]\\s+days out of (?:7|seven)\\b"
+        ]
+      }
+    }
+  ],
+  "aggregation": {
+    "kind": "additive",
+    "scope": "research_only",
+    "value_field": "points",
+    "per_group": "max",
+    "thresholds": [
+      {
+        "label": "standard",
+        "min": 8
+      },
+      {
+        "label": "enhanced",
+        "min": 12
+      }
+    ],
+    "below_threshold_label": "none"
+  },
+  "prompt": {
+    "subject": "UK PIP daily-living descriptors"
+  },
+  "fixtures": {
+    "golden": [
+      "demos/appeals/synthetic_pip_001", "benchmarks/appeals/appeals_pip.jsonl",
+      "benchmarks/appeals/appeals_pip_all_activities.jsonl"
+    ],
+    "adversarial": [
+      "benchmarks/appeals/appeals_pip_messy.jsonl",
+      "benchmarks/appeals/appeals_pip_constructions_holdout.jsonl"
+    ],
+    "gaps": ["demos/appeals/synthetic_pip_all_activities", "benchmarks/appeals/appeals_pip_reliability.jsonl"]
+  }
+}

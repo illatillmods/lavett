@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools==84.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lavett"
+dynamic = ["version"]
+description = "Local, source-exact memory and context for AI work: automatic capture, recall, current decisions and recoverable tool output for Claude Code, Codex and MCP clients."
+readme = "README.md"
+license = "Apache-2.0 AND OGL-UK-3.0 AND CC0-1.0"
+license-files = ["LICENSE", "NOTICE", "LICENSES/*.txt"]
+requires-python = ">=3.11.4"
+dependencies = []
+keywords = ["memory", "context", "claude-code", "codex", "mcp", "evidence", "provenance", "local-first"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Text Processing :: Indexing",
+    "Typing :: Typed",
+]
+
+[project.scripts]
+lavett = "lavett.cli:entry"
+
+[project.optional-dependencies]
+semantic = ["onnxruntime>=1.17", "tokenizers>=0.15", "numpy>=1.26"]
+pdf = ["pypdf>=6.0"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+lavett = ["packs/*.json", "py.typed", "inspector.html"]
+
+[tool.setuptools.dynamic]
+version = {attr = "lavett.__version__"}

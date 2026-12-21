@@ -1,0 +1,357 @@
+{
+  "format": "LAVETT-OBLIGATION-1",
+  "spec_version": "1.0",
+  "id": "uk.gov.pip.mobility",
+  "name": "pip_mobility",
+  "title": "UK Personal Independence Payment: mobility component",
+  "version_in_force": "2013-04-08",
+  "effective_to": null,
+  "language": "en-GB",
+  "jurisdiction": "UK",
+  "domain": {
+    "benefit": "PIP",
+    "component": "mobility"
+  },
+  "authority": {
+    "citation": "Social Security (Personal Independence Payment) Regulations 2013, Schedule 1, Part 3",
+    "instrument": "SI 2013/377",
+    "url": "https://www.legislation.gov.uk/uksi/2013/377/schedule/1",
+    "licence": "OGL-UK-3.0",
+    "text_mode": "adapted",
+    "snapshot": null
+  },
+  "supersedes": null,
+  "superseded_by": null,
+  "source_roles": {
+    "claimant_side": ["claimant", "supporting"],
+    "decision": ["decision"]
+  },
+  "vocabularies": {
+    "language": "en-GB",
+    "severity_order": ["baseline", "aid", "prompting", "supervision", "assistance", "cannot"],
+    "severity_markers": {
+      "aid": [
+        "adaptation", "adapted", "aid", "aids", "appliance", "appliances", "device", "devices", "equipment",
+        "perching", "rail", "rails", "stool"
+      ],
+      "prompting": [
+        "encourage", "encouragement", "motivate", "motivation", "prompt", "prompted", "prompting", "prompts",
+        "remind", "reminded", "reminder", "reminders", "reminding", "reminds"
+      ],
+      "supervision": [
+        "burn", "burns", "danger", "dangerous", "fall", "falling", "falls", "hazard", "monitored", "risk",
+        "risks", "supervise", "supervised", "supervising", "supervision", "unsafe", "watched", "watching"
+      ],
+      "assistance": [
+        "assist", "assistance", "assisted", "assisting", "carer", "carers", "help", "helped", "helping",
+        "helps", "physical", "someone", "support", "supported"
+      ],
+      "cannot": ["cannot", "cant", "completely", "entirely", "impossible", "never", "not", "unable"]
+    },
+    "limitation_markers": {
+      "include_severity": ["prompting", "supervision", "assistance", "cannot", "aid"],
+      "extra": [
+        "cope", "depend", "depends", "difficult", "difficulties", "difficulty", "exhausted", "exhaustion",
+        "fatigue", "fatigued", "hard", "manage", "need", "needed", "needs", "pain", "painful", "relied",
+        "relies", "rely", "struggle", "struggled", "struggles", "struggling", "tired"
+      ]
+    },
+    "capability_markers": [
+      "0", "able", "ably", "can", "independent", "independently", "manage", "manages", "no", "not",
+      "unaided", "without", "zero"
+    ]
+  },
+  "groups": [
+    {
+      "id": "1",
+      "number": 1,
+      "name": "Planning and following journeys",
+      "cues": [
+        "bus", "buses", "destination", "directions", "familiar", "journey", "journeys", "lost", "navigate",
+        "navigating", "orientation", "outdoors", "route", "routes", "train", "trains", "travel", "traveling",
+        "travelling", "trip", "trips", "unfamiliar"
+      ]
+    },
+    {
+      "id": "2",
+      "number": 2,
+      "name": "Moving around",
+      "cues": [
+        "crutch", "crutches", "distance", "distances", "legs", "meters", "metre", "metres", "mobility",
+        "move", "moving", "rollator", "stand", "standing", "stick", "walk", "walked", "walking",
+        "wheelchair", "yards"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "id": "PIP.MOB.1.a",
+      "group": "1",
+      "label": "a",
+      "text": "Can plan and follow the route of a journey unaided.",
+      "locator": {
+        "ref": "Schedule 1, Part 3, activity 1, descriptor a"
+      },
+      "severity": "baseline",
+      "baseline": true,
+      "payload": {
+        "points": 0
+      }
+    },
+    {
+      "id": "PIP.MOB.1.b",
+      "group": "1",
+      "label": "b",
+      "text": "Needs prompting to be able to undertake any journey to avoid overwhelming psychological distress to the claimant.",
+      "locator": {
+        "ref": "Schedule 1, Part 3, activity 1, descriptor b"
+      },
+      "severity": "prompting",
+      "payload": {
+        "points": 4
+      }
+    },
+    {
+      "id": "PIP.MOB.1.c",
+      "group": "1",
+      "label": "c",
+      "text": "Cannot plan the route of a journey.",
+      "locator": {
+        "ref": "Schedule 1, Part 3, activity 1, descriptor c"
+      },
+      "severity": "cannot",
+      "payload": {
+        "points": 8
+      }
+    },
+    {
+      "id": "PIP.MOB.1.d",
+      "group": "1",
+      "label": "d",
+      "text": "Cannot follow the route of an unfamiliar journey without another person, assistance dog or orientation aid.",
+      "locator": {
+        "ref": "Schedule 1, Part 3, activity 1, descriptor d"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 10
+      }
+    },
+    {
+      "id": "PIP.MOB.1.e",
+      "group": "1",
+      "label": "e",
+      "text": "Cannot undertake any journey because it would cause overwhelming psychological distress to the claimant.",
+      "locator": {
+        "ref": "Schedule 1, Part 3, activity 1, descriptor e"
+      },
+      "severity": "cannot",
+      "payload": {
+        "points": 10
+      }
+    },
+    {
+      "id": "PIP.MOB.1.f",
+      "group": "1",
+      "label": "f",
+      "text": "Cannot follow the route of a familiar journey without another person, an assistance dog or an orientation aid.",
+      "locator": {
+        "ref": "Schedule 1, Part 3, activity 1, descriptor f"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 12
+      }
+    },
+    {
+      "id": "PIP.MOB.2.a",
+      "group": "2",
+      "label": "a",
+      "text": "Can stand and then move more than 200 metres, either aided or unaided.",
+      "locator": {
+        "ref": "Schedule 1, Part 3, activity 2, descriptor a"
+      },
+      "severity": "baseline",
+      "baseline": true,
+      "payload": {
+        "points": 0
+      }
+    },
+    {
+      "id": "PIP.MOB.2.b",
+      "group": "2",
+      "label": "b",
+      "text": "Can stand and then move more than 50 metres but no more than 200 metres, either aided or unaided.",
+      "locator": {
+        "ref": "Schedule 1, Part 3, activity 2, descriptor b"
+      },
+      "severity": "aid",
+      "payload": {
+        "points": 4
+      }
+    },
+    {
+      "id": "PIP.MOB.2.c",
+      "group": "2",
+      "label": "c",
+      "text": "Can stand and then move unaided more than 20 metres but no more than 50 metres.",
+      "locator": {
+        "ref": "Schedule 1, Part 3, activity 2, descriptor c"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 8
+      }
+    },
+    {
+      "id": "PIP.MOB.2.d",
+      "group": "2",
+      "label": "d",
+      "text": "Can stand and then move using an aid or appliance more than 20 metres but no more than 50 metres.",
+      "locator": {
+        "ref": "Schedule 1, Part 3, activity 2, descriptor d"
+      },
+      "severity": "aid",
+      "payload": {
+        "points": 10
+      }
+    },
+    {
+      "id": "PIP.MOB.2.e",
+      "group": "2",
+      "label": "e",
+      "text": "Can stand and then move more than 1 metre but no more than 20 metres, either aided or unaided.",
+      "locator": {
+        "ref": "Schedule 1, Part 3, activity 2, descriptor e"
+      },
+      "severity": "assistance",
+      "payload": {
+        "points": 12
+      }
+    },
+    {
+      "id": "PIP.MOB.2.f",
+      "group": "2",
+      "label": "f",
+      "text": "Cannot, either aided or unaided, (i) stand; or (ii) move more than 1 metre.",
+      "locator": {
+        "ref": "Schedule 1, Part 3, activity 2, descriptor f"
+      },
+      "severity": "cannot",
+      "payload": {
+        "points": 12
+      }
+    }
+  ],
+  "modifiers": [
+    {
+      "id": "safely",
+      "kind": "reliability",
+      "citation": "Social Security (Personal Independence Payment) Regulations 2013, reg. 4(2A)(a) and reg. 4(4)",
+      "text": "safely",
+      "review_label": "safety",
+      "detection": {
+        "kind": "regex_any",
+        "flags": ["ignorecase"],
+        "patterns": [
+          "\\bnot safe\\b", "\\bsafely\\b", "\\bunsafe\\b", "\\brisk of (?:harm|injury)\\b",
+          "\\bat risk of (?:harm|injury)\\b"
+        ]
+      }
+    },
+    {
+      "id": "acceptable_standard",
+      "kind": "reliability",
+      "citation": "Social Security (Personal Independence Payment) Regulations 2013, reg. 4(2A)(b)",
+      "text": "to an acceptable standard",
+      "review_label": "acceptable standard",
+      "detection": {
+        "kind": "regex_any",
+        "flags": ["ignorecase"],
+        "patterns": [
+          "\\b(?:to an |an )?acceptable standard\\b", "\\b(?:an )?(?:unacceptable|inadequate) standard\\b",
+          "\\bnot good enough\\b"
+        ]
+      }
+    },
+    {
+      "id": "repeatedly",
+      "kind": "reliability",
+      "citation": "Social Security (Personal Independence Payment) Regulations 2013, reg. 4(2A)(c) and reg. 4(4)",
+      "text": "repeatedly",
+      "review_label": "repeatability",
+      "detection": {
+        "kind": "regex_any",
+        "flags": ["ignorecase"],
+        "patterns": [
+          "\\brepeatedly\\b", "\\bas often as (?:needed|required)\\b", "\\bcan(?:not|'t| not) repeat\\b",
+          "\\bunable to repeat\\b"
+        ]
+      }
+    },
+    {
+      "id": "reasonable_time",
+      "kind": "reliability",
+      "citation": "Social Security (Personal Independence Payment) Regulations 2013, reg. 4(2A)(d) and reg. 4(4)",
+      "text": "within a reasonable time period",
+      "review_label": "reasonable time",
+      "detection": {
+        "kind": "regex_any",
+        "flags": ["ignorecase"],
+        "patterns": [
+          "\\b(?:within|in) a reasonable time(?: period)?\\b", "\\bmore than twice as long\\b",
+          "\\bover twice as long\\b", "\\btwice as long\\b"
+        ]
+      }
+    },
+    {
+      "id": "majority_days",
+      "kind": "frequency",
+      "citation": "Social Security (Personal Independence Payment) Regulations 2013, reg. 7(1)",
+      "text": "on over 50% of the days of the required period",
+      "review_label": "frequency",
+      "detection": {
+        "kind": "regex_any",
+        "flags": ["ignorecase"],
+        "patterns": [
+          "\\b(?:on )?the majority of days\\b", "\\b(?:on )?most days\\b",
+          "\\bmore than half (?:of )?(?:the )?days\\b", "\\bevery day\\b", "\\bdaily\\b",
+          "\\b[4-7]\\s+days (?:a|per) week\\b", "\\b[4-7]\\s+days out of (?:7|seven)\\b"
+        ]
+      }
+    }
+  ],
+  "aggregation": {
+    "kind": "additive",
+    "scope": "research_only",
+    "value_field": "points",
+    "per_group": "max",
+    "thresholds": [
+      {
+        "label": "standard",
+        "min": 8
+      },
+      {
+        "label": "enhanced",
+        "min": 12
+      }
+    ],
+    "below_threshold_label": "none"
+  },
+  "prompt": {
+    "subject": "UK PIP mobility descriptors"
+  },
+  "x-authoring-note": "Authored in-house from the published Schedule 1, Part 3 wording without a pinned snapshot; the amendment history of activity 1 (including SI 2017/194) is not represented. Verify every descriptor against legislation.gov.uk before use.",
+  "x-review": {
+    "status": "pending_authority_review",
+    "dependency": "Verify the current in-force Schedule 1 Part 3 and amendment history against a pinned legislation.gov.uk snapshot."
+  },
+  "x-conformance": {
+    "benchmarks": ["benchmarks/appeals/appeals_pip_mobility.jsonl"]
+  },
+  "fixtures": {
+    "golden": ["demos/appeals/synthetic_pip_mobility_001"],
+    "adversarial": ["demos/appeals/synthetic_pip_mobility_002"],
+    "gaps": ["demos/appeals/synthetic_pip_mobility_002"]
+  }
+}

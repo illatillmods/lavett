@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lavett Inspector</title>
+<style>
+:root{--bg:#f7f7f5;--panel:#ffffff;--ink:#1d1d1b;--muted:#6b6b66;--line:#e4e3de;--accent:#2f6f5e;--accent-soft:#e3efe9;
+--warn:#9a5b00;--warn-soft:#fbefdc;--bad:#a3302a;--bad-soft:#f8e3e1;--code:#f1f0ec;--radius:10px;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--panel:#1d1d1b;--ink:#ecebe6;--muted:#a3a29b;--line:#33322e;
+--accent:#7fc4ad;--accent-soft:#1f3530;--warn:#e0a85a;--warn-soft:#3a2c17;--bad:#ef8a82;--bad-soft:#3d1f1c;--code:#262522;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;
+border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:2}
+h1{font-size:17px;margin:0;letter-spacing:.2px}h1 span{color:var(--muted);font-weight:400}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12.5px;background:var(--accent-soft);color:var(--accent)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}.badge.bad{background:var(--bad-soft);color:var(--bad)}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:10px 16px 0}nav button{border:0;background:none;color:var(--muted);
+padding:8px 12px;border-radius:8px 8px 0 0;font:inherit;cursor:pointer}nav button[aria-selected=true]{background:var(--panel);
+color:var(--ink);font-weight:600;border:1px solid var(--line);border-bottom-color:var(--panel)}
+main{padding:0 16px 40px}section.pane{background:var(--panel);border:1px solid var(--line);border-radius:0 var(--radius) var(--radius) var(--radius);padding:18px;min-height:60vh}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}.card b{display:block;font-size:22px}
+.card small{color:var(--muted)}h2{font-size:15px;margin:18px 0 8px}h2:first-child{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500}.scroll{overflow-x:auto}
+.host-capabilities{min-width:800px}.host-capabilities th:first-child{min-width:130px}
+.scroll:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hit{border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;margin:8px 0}
+.meta{color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+code,.mono,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+pre{background:var(--code);padding:10px 12px;border-radius:8px;white-space:pre-wrap;word-break:break-word;margin:6px 0;max-height:60vh;overflow:auto}
+.handle{color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px;background:none;border:0;font:inherit;padding:0}
+form{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}input[type=search]{flex:1;min-width:220px;padding:9px 11px;border-radius:8px;
+border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}button.primary{padding:9px 14px;border-radius:8px;border:0;
+background:var(--accent);color:var(--panel);font:inherit;font-weight:600;cursor:pointer}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+.ok{color:var(--accent)}.no{color:var(--bad)}.empty{color:var(--muted);padding:20px 0}
+dialog{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--ink);width:min(900px,94vw);padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.35)}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+select{padding:7px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+header>*,.grid2>*,.row>*,.hit,dialog,td,th,code{min-width:0;overflow-wrap:anywhere}
+header h1{flex:1 1 270px}#ws{font-size:.87em}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#errors{color:var(--bad);padding:0 20px}form label{width:100%;font-weight:600}
+@media(max-width:600px){header{position:static}main{padding:0 8px}section.pane{padding:12px}.grid2{grid-template-columns:minmax(0,1fr)}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr))}input[type=search]{min-width:0;width:100%;flex-basis:100%}.row{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><h1>Lavett <span id="ws">…</span></h1><div id="state"></div></header>
+<nav role="tablist" id="tabs"></nav>
+<div id="errors" role="alert" aria-live="assertive"></div><main><section role="tabpanel" class="pane" id="pane"></section></main>
+<dialog id="dlg"><div class="row"><strong id="dlg-title">Source</strong><button class="handle" id="dlg-close">close</button></div><div id="dlg-body"></div></dialog>
+<script>
+const T=new URLSearchParams(location.search).get('t')||'';
+const $=(tag,attrs={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}const row=attrs.class==='meta';for(const k of kids.flat()){if(k==null||(row&&k===''))continue;const n=k instanceof Node?k:document.createTextNode(String(k));if(row&&!(k instanceof Node)){const s=document.createElement('span');s.append(n);e.append(s)}else e.append(n)}return e};
+async function api(path,params={}){const q=new URLSearchParams({...params,t:T});const r=await fetch(`/api/${path}?${q}`);let data;try{data=await r.json()}catch{throw new Error('Inspector returned an unreadable response')}
+if(!r.ok||data.error)throw new Error(data.error||'Read failed ('+r.status+')');return data}
+const errors=document.getElementById('errors');function fail(error){errors.textContent='Read failed. '+String(error)}
+window.addEventListener('unhandledrejection',event=>fail(event.reason));
+const pane=document.getElementById('pane');
+function handleLink(h){return $('button',{class:'handle',onclick:()=>openSource(h).catch(e=>{fail(e);document.getElementById("dlg-body").textContent=String(e)})},h)}
+async function openSource(h){const caller=document.activeElement;const d=document.getElementById('dlg');d.onclose=()=>caller.focus();document.getElementById('dlg-title').textContent=h;const b=document.getElementById('dlg-body');b.replaceChildren($('p',{class:'empty'},'Loading…'));d.showModal();
+ const s=await api('source',{h,context:2});if(!s.found||s.text==null){b.replaceChildren($('p',{},s.reason||'Not available'));return}
+ b.replaceChildren($('div',{class:'meta'},s.provenance,'·',s.date,'·',`lines ${s.lines[0]}–${s.lines[1]} of ${s.total_lines}`,s.locator?`· ${s.locator}`:'',`· sha256 ${String(s.sha256).slice(0,16)}…`,s.occurrences>1?`· ${s.occurrences} occurrences`:''),$('pre',{},s.text))}
+document.getElementById('dlg-close').onclick=()=>document.getElementById('dlg').close();
+function kv(obj){const t=$('table');for(const[k,v]of Object.entries(obj||{}))t.append($('tr',{},$('th',{},k),$('td',{},typeof v==='object'?JSON.stringify(v):String(v))));return $('div',{class:'scroll'},t)}
+const views={
+ async Overview(){const o=await api('overview');const s=o.status,c=s.counts||{};
+  document.getElementById('ws').textContent=s.workspace;const st=document.getElementById('state');
+  const cap=s.policy.capture?$('span',{class:'badge'},'capturing'):$('span',{class:'badge warn'},s.capture_refused?'no automatic capture':'capture '+(s.policy.reason||'off'));
+  st.replaceChildren(cap,' ',s.semantic?$('span',{class:'badge'},'semantic recall'):$('span',{class:'badge warn'},'lexical recall'),' ',$('span',{class:'meta'},'v'+o.version));
+  const card=(n,l)=>$('div',{class:'card'},$('b',{},n??0),$('small',{},l));
+  pane.replaceChildren($('div',{class:'cards'},card(c.live,'remembered items'),card(c.current_items,'current decisions & open items'),card(s.queue,'waiting to be stored'),card(s.last_capture?s.last_capture.slice(0,10):'never','last capture'),card(c.retracted,'retracted'),card(c.purged,'erased')),
+   s.current_withheld?$('p',{class:'badge warn'},'Current state is withheld for this workspace (see Current).'):'',
+   s.capture_refused?$('p',{class:'badge warn'},'Nothing is captured automatically for this workspace: its earlier erasures cannot be vouched for. What you add yourself is stored.'):'',
+   $('h2',{},'What happened'),kv({'Latest source':s.latest||'None','Queue age (s)':s.oldest_pending_seconds,'Capture profile':s.capture_profile,'Retention in days':s.retention,'Due for maintenance':s.retention_due,'Largest sources':s.largest,'Capture gaps':s.gaps,'Last generated handles':s.generated||[],'Delivery':'Unconfirmed unless acknowledged by the client'}),
+   $('h2',{},'Your controls'),$('p',{},'Open a handle to check the source. Add a correction with lavett add. Use lavett retract HANDLE to withdraw a source, lavett unretract HANDLE to restore it, or lavett purge HANDLE to preview permanent erasure. Use lavett off to stop recall and capture.'),
+   $('h2',{},'What each AI app can do with Lavett'),$('div',{class:'scroll',role:'region',tabindex:'0','aria-label':'AI client capabilities; scroll horizontally to read all columns'},$('table',{class:'host-capabilities'},$('tr',{},['App','Capture prompts','Inject context','Shrink tool output','Usage'].map(h=>$('th',{},h))),o.hosts.map(h=>$('tr',{},$('td',{},h.name),$('td',{},h.capture_prompts),$('td',{},h.inject_context),$('td',{},h.replace_tool_output),$('td',{},h.usage)))))) },
+ async Search(){const input=$('input',{id:'question',type:'search',placeholder:'Ask what Lavett remembers… (e.g. which database did we pick?)'});const out=$('div');
+  const run=async e=>{e&&e.preventDefault();const q=input.value.trim();if(!q)return;out.replaceChildren($('p',{class:'empty'},'Searching…'));
+   let data;errors.textContent='';try{data=await api('lookup',{q,limit:12})}catch(err){out.replaceChildren();fail(err);return}
+   const r=data.search,p=data.preview;if(!Array.isArray(r?.hits)||!p){out.replaceChildren();fail('Search incomplete.');return}
+   const hits=(r.hits||[]).map(h=>$('div',{class:'hit'},$('div',{class:'meta'},handleLink(h.handle),`${h.role}/${h.kind}`,new Date(h.ts*1000).toISOString().slice(0,10),'why: '+Object.entries(h.arms).map(([a,k])=>`${a} #${k}`).join(', '),h.scope&&h.scope.length?'scope '+h.scope.join(', '):'',h.statuses.length?'status: '+[...new Set(h.statuses)].join(', '):''),$('div',{},h.text)));
+   const receipts=(p.lines||[]).map(l=>$('tr',{},$('td',{},l.section),$('td',{},handleLink(l.handle)),$('td',{},l.kind||l.role||''),$('td',{},l.arms?Object.keys(l.arms).join(', '):'')));
+   const omitted=(p.omitted||[]).map(o=>$('tr',{},$('td',{},o.section),$('td',{},handleLink(o.handle)),$('td',{},o.reason)));
+   out.replaceChildren($('p',{class:'meta'},'Revision '+data.revision+' · '+data.simulation),data.withheld?$('p',{class:'badge warn'},data.withheld.message):'',$('div',{class:'grid2'},$('div',{},$('h2',{},`Matches (coverage ${Math.round((r.coverage||0)*100)}%${r.escalated&&r.escalated.length?', escalated: '+r.escalated.join(', '):''})`),hits.length?hits:$('p',{class:'empty'},'No stored evidence matched. Lavett does not guess.')),
+    $('div',{},$('h2',{},`Simulated new prompt (~${p.tokens_estimate||0} tokens)`),p.text?$('pre',{},p.text):$('p',{class:'empty'},'No packet: '+(p.bypass||'nothing relevant')),
+     $('h2',{},'Why these lines'),receipts.length?$('table',{},$('tr',{},['Section','Handle','Kind','Found by'].map(h=>$('th',{},h))),receipts):$('p',{class:'empty'},'—'),
+     omitted.length?$('h2',{},'Left out'):'',omitted.length?$('table',{},$('tr',{},['Section','Handle','Reason'].map(h=>$('th',{},h))),omitted):'')))};
+  pane.replaceChildren($('form',{onsubmit:run},$('label',{for:'question'},'Search this project'),input,$('button',{class:'primary',type:'submit'},'Search')),out);input.focus()},
+ async Current(){const c=await api('current');if(c.withheld){pane.replaceChildren($('p',{},c.withheld.message));return}
+  const titles={qualified:'Conditions and scheduled changes',in_force:'In force',ruled_out:'Ruled out',goals:'Goals',open:'Open',done:'Done',replaced:'Replaced (history)',proposals:'Assistant proposals (not decided)'};
+  const parts=[];for(const[k,t]of Object.entries(titles)){const items=c[k]||[];if(!items.length)continue;parts.push($('h2',{},t));
+   for(const i of items)parts.push($('div',{class:'hit'},$('div',{},i.text),$('div',{class:'meta'},handleLink(i.handle),i.date,i.kind,i.by,i.scope&&i.scope.length?$('span',{class:'badge'},i.scope.join(', ')):'',i.confirmed_by?$('span',{},'confirmed by ',handleLink(i.confirmed_by.handle)):i.pinned_by?$('span',{},'pinned by ',handleLink(i.pinned_by.handle)):i.replaced_by?$('span',{},'replaced by ',handleLink(i.replaced_by.handle)):i.changed_in_part_by?$('span',{},'changed in part by ',handleLink(i.changed_in_part_by.handle)):i.possibly_changed_by?$('span',{},'possibly changed by ',handleLink(i.possibly_changed_by.handle)):i.later?$('span',{},'later line ',handleLink(i.later.handle)):'')))}
+  if((c.typed||[]).length){parts.push($('h2',{},'Typed decisions'));
+   if(c.typed_withheld)parts.push($('p',{class:'meta'},'Answers withheld: '+c.typed_withheld));
+   else if((c.typed_answers||[]).length)parts.push($('h3',{},'What they say at '+(c.typed_at||'now')+' (derived by exact rules from the records below)'));
+   for(const a of c.typed_answers||[])parts.push($('div',{class:'hit'},$('div',{},'= '+a.line),$('div',{class:'meta'},...a.support.map(h=>handleLink(h)),(a.related||[]).length?$('span',{},'scheduled ',...a.related.map(h=>handleLink(h))):'')));
+   parts.push($('h3',{},'Recorded (exact text)'));
+   for(const t of c.typed)parts.push($('div',{class:'hit'},$('div',{},t.text),$('div',{class:'meta'},handleLink(t.handle),t.issued,(t.changed_in_region_by||[]).length?$('span',{},'replaced in part of its region by ',...t.changed_in_region_by.map(h=>handleLink(h))):'')))}
+  pane.replaceChildren(...(parts.length?parts:[$('p',{class:'empty'},'Nothing decided or open on record yet.')]),c.note?$('p',{class:'meta'},c.note):'')},
+ async Recent(){const sel=$('select',{id:'role'},['','user','assistant','tool','file','note'].map(r=>$('option',{value:r},r||'all roles')));const list=$('div');
+  const load=async()=>{const rows=await api('recent',{limit:80,role:sel.value});list.replaceChildren(...(rows.length?rows.map(r=>$('div',{class:'hit'},$('div',{class:'meta'},handleLink(r.handle),`${r.role}/${r.kind}`,r.date,r.path,r.host,`${r.bytes} bytes`),$('div',{},r.preview))):[$('p',{class:'empty'},'Nothing yet.')]))};
+  sel.onchange=load;pane.replaceChildren($('div',{class:'row'},$('h2',{},'Recently remembered'),$('label',{for:'role'},'Role'),sel),list);load()},
+ async Health(){const h=await api('health');pane.replaceChildren($('h2',{},h.ok?'All checks pass':'Some checks need attention'),$('table',{},h.checks.map(c=>$('tr',{},$('td',{class:c.ok?'ok':'no'},c.ok?'✓':'✗'),$('td',{},c.check),$('td',{},c.detail),$('td',{},c.fix||'')))))},
+ async Storage(){pane.replaceChildren($('h2',{},'Local storage'),kv(await api('storage')),$('p',{class:'meta'},'Sources are stored once (deduplicated) and compressed; indexes are rebuildable from them.'))},
+ async Impact(){const i=await api('impact');if(i.empty){pane.replaceChildren($('p',{class:'empty'},'No measurements yet.'));return}
+  pane.replaceChildren($('h2',{},'Latency (ms)'),kv({hook:i.hook_latency_ms,packet:i.packet_latency_ms}),$('h2',{},'Context'),kv(i.packets),$('h2',{},'Tool output'),kv(i.tool_output),
+   $('h2',{},'Model-reported usage'),Object.keys(i.model_reported_usage).length?kv(i.model_reported_usage):$('p',{class:'empty'},'None reported yet.'),
+   $('h2',{},'Money and allowance'),kv({'estimated price (USD)':i.estimated_price_usd,'actual charges':i.actual_charges,allowance:i.allowance,'avoided work':i.counterfactual}))}
+};
+const tabs=document.getElementById('tabs');let current='Overview';
+function show(name){current=name;errors.textContent='';for(const b of tabs.children)b.setAttribute('aria-selected',b.textContent===name);if(location.hash!=='#'+name)history.replaceState(null,'','#'+name);pane.replaceChildren($('p',{class:'empty'},'Loading…'));views[name]().catch(e=>{fail(e);pane.replaceChildren()})}
+tabs.onkeydown=e=>{const a=Array.from(tabs.children);const i=a.indexOf(document.activeElement);
+const next={ArrowLeft:(i+a.length-1)%a.length,ArrowRight:(i+1)%a.length,Home:0,End:a.length-1}[e.key];if(next===undefined)return;e.preventDefault();a[next].focus();a[next].click()};
+for(const name of Object.keys(views))tabs.append($('button',{role:'tab',onclick:()=>show(name)},name));
+show(views[decodeURIComponent(location.hash.slice(1))]?decodeURIComponent(location.hash.slice(1)):'Overview');
+</script>
+</body>
+</html>

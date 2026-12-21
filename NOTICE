@@ -1,0 +1,38 @@
+Lavett — code and bundled-data licensing
+
+Lavett's code and self-authored material are licensed under Apache-2.0 unless
+a file or the data inventory identifies a different licence. See LICENSE.
+The distribution contains the following separately licensed data. The combined
+SPDX expression in package metadata describes those components together; it
+does not apply every licence to every file or offer a choice of licences.
+
+UK public sector information — OGL-UK-3.0
+
+Contains public sector information licensed under the Open Government Licence v3.0.
+
+Source: The Social Security (Personal Independence Payment) Regulations 2013,
+SI 2013/377, Schedule 1, Parts 2 (daily living) and 3 (mobility).
+https://www.legislation.gov.uk/uksi/2013/377/schedule/1
+Source text is Crown copyright. Licence:
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+The full licence is included in LICENSES/OGL-UK-3.0.txt.
+
+The adapted descriptor text is in:
+  src/lavett/packs/uk_pip_daily_living.json
+  src/lavett/packs/uk_pip_mobility.json
+In an installed wheel these paths begin with lavett/ rather than src/lavett/.
+Each pack retains its source citation, licence and adapted-text declaration.
+These are bounded research/demo packs, not an authoritative current consolidation
+of the regulations. No official endorsement is implied.
+
+Synthetic service-control example — CC0-1.0
+
+The self-authored synthetic authority text in
+src/lavett/packs/toy_service_controls.json is dedicated under CC0-1.0, as declared
+in that pack. See LICENSES/CC0-1.0.txt and
+https://creativecommons.org/publicdomain/zero/1.0/legalcode .
+It is not an external standard or legal obligation set. The surrounding code,
+tests and separately authored demo evidence retain their Apache-2.0 licence.
+
+The OGL and CC0 licence-text files reproduce the SPDX License List texts:
+https://github.com/spdx/license-list-data/tree/main/text
